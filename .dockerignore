@@ -1,0 +1,36 @@
+# Секреты — никогда не попадают в образ
+.env
+.env.local
+
+# Python кеш
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Виртуальное окружение
+venv/
+env/
+ENV/
+
+# Git
+.git/
+.gitignore
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Данные БД (они уже замаплены через volume)
+data/
+
+# Docker файлы (не нужны внутри)
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Прочее
+*.md
+README.md

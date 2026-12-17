@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  fitness-bot:
+    build: .
+    container_name: fitness-bot
+    restart: unless-stopped
+
+    # Подключаем .env файл с секретами
+    env_file:
+      - .env
+
+    volumes:
+      # Сохраняем базу данных на хосте — она переживёт пересборку контейнера
+      - ./data:/app/data
+
+    # Логи в реальном времени
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+    # Часовой пояс (опционально, чтобы логи были в вашем времени)
+    environment:
+      - TZ=Europe/Moscow
+      
